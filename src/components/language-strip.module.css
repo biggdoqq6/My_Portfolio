@@ -1,0 +1,71 @@
+.description {
+  grid-column: 2;
+  font-size: 15px;
+  color: var(--muted);
+}
+.strip {
+  grid-column: 1 / -1;
+  display: flex;
+  min-width: 0;
+  margin-top: 10px;
+  overflow: hidden;
+}
+.strip ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  flex: none;
+  width: 100%;
+  padding: 8px 5px 10px;
+  gap: 10px;
+}
+.strip li {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 9px;
+  flex: 1 0 88px;
+  min-width: 88px;
+  max-width: 114px;
+  min-height: 96px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 10px -4px var(--shadow-tint);
+  border-radius: 17px;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -.015em;
+}
+.strip img {
+  transition: transform 240ms var(--ease-out);
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .strip {
+    mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  }
+  /* Two identical rows, including the half-gaps at their ends, meet seamlessly. */
+  .strip ul {
+    width: max-content;
+    min-width: 100%;
+    flex-wrap: nowrap;
+  }
+  .strip ul:not(:only-child) { animation: move-right 23s linear infinite paused; }
+  .strip[data-running="true"] ul { animation-play-state: running; }
+  @media (hover: hover) and (pointer: fine) {
+    .strip:hover ul { animation-play-state: paused; }
+    .strip li:hover img { transform: translateY(-3px) scale(1.07); }
+  }
+}
+@keyframes move-right {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@media (max-width: 699px) {
+  .description { font-size: 14px; }
+  .strip li { min-height: 88px; }
+  .strip img { width: 32px; }
+}
+@media (max-width: 449px) {
+  .strip { margin-top: 4px; }
+  .description { grid-column: 1 / -1; }
+}

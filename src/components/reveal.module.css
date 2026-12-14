@@ -1,0 +1,55 @@
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .immediate {
+    animation-name: enter;
+    animation-timing-function: var(--ease-out);
+    animation-fill-mode: backwards;
+  }
+
+  /* Stage the content before intersection. Never reset an already visible block. */
+  .entry {
+    --lift: 22px;
+  }
+  .entry:has(> :global(.section-heading)) {
+    --lift: 0px;
+  }
+  .entry:has(> :global(.project-card)) {
+    --lift: 34px;
+  }
+  .entry[data-arrived="false"]:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(var(--lift));
+  }
+  .entry[data-arrived="true"]:not(:focus-within) {
+    transition: opacity .45s ease-out var(--delay), transform .74s var(--ease-out) var(--delay);
+  }
+  .entry[data-arrived="false"] :global(.title-line) {
+    transform: translateY(106%);
+  }
+  .entry[data-arrived="true"] :global(.title-line) {
+    transition: transform .82s cubic-bezier(.18,.75,.2,1);
+  }
+  .entry :global(.title-mask + .title-mask .title-line) {
+    transition-delay: 70ms;
+  }
+  .entry[data-arrived="false"] :global(.eyebrow > span)::after {
+    transform: scaleX(0);
+  }
+  .entry[data-arrived="true"] :global(.eyebrow > span)::after {
+    transition: transform .6s var(--ease-out);
+  }
+
+  @media (max-width: 699px) {
+    .entry, .entry:has(> :global(.project-card)) { --lift: 14px; }
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

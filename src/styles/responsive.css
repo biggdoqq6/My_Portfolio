@@ -1,0 +1,185 @@
+@media (max-width: 1199px) {
+  .container {
+    width: calc(100% - 80px);
+  }
+  .about-layout,
+  .education-layout {
+    gap: 60px;
+  }
+  .contact-panel {
+    gap: 36px;
+  }
+}
+@media (max-width: 1099px) {
+  .section {
+    padding-block: 86px;
+  }
+  .contact-panel {
+    gap: 32px;
+  }
+  .contact-form {
+    padding: 23px;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .education-layout {
+    gap: 42px;
+    grid-template-columns: 0.85fr 1fr;
+  }
+}
+@media (max-width: 899px) {
+  .container {
+    width: calc(100% - 64px);
+  }
+  .about-layout {
+    gap: 35px;
+  }
+  .about-bio {
+    font-size: 15px;
+  }
+  .philosophy-card {
+    padding: 23px;
+  }
+  .philosophy-card p {
+    font-size: 23px;
+  }
+  .about-detail {
+    gap: 13px;
+    padding-block: 20px;
+  }
+  .detail-icon {
+    width: 38px;
+    height: 38px;
+  }
+  .education-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .education-layout .section-description {
+    max-width: 400px;
+  }
+  .contact-panel {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .contact-copy .section-description {
+    max-width: 400px;
+  }
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+  .contact-form {
+    padding: 30px;
+  }
+  .footer-inner > p {
+    font-size: 11px;
+  }
+}
+@media (max-width: 699px) {
+  html {
+    scroll-padding-top: 68px;
+  }
+  .container {
+    width: calc(100% - 40px);
+  }
+  .section {
+    padding-block: 68px;
+  }
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    gap: 9px;
+  }
+  .section-heading {
+    margin-bottom: 32px;
+  }
+  .section-heading h2 {
+    font-size: clamp(30px, 9.35vw, 42px);
+    margin-top: 16px;
+  }
+  .section-description {
+    font-size: 15px;
+  }
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .about-bio {
+    font-size: 16px;
+  }
+  .philosophy-card p {
+    font-size: 25px;
+  }
+  .about-detail {
+    padding-block: 23px;
+    gap: 16px;
+  }
+  .about-detail h3 {
+    font-size: 17px;
+  }
+  .about-detail p {
+    font-size: 14px;
+  }
+  .content-note {
+    font-size: 13px;
+  }
+  .education-layout {
+    gap: 36px;
+  }
+  .timeline-entry {
+    gap: 18px;
+  }
+  .timeline-content h3 {
+    font-size: 19px;
+  }
+  .timeline-meta {
+    font-size: 10px;
+  }
+  .timeline-organization,
+  .timeline-description {
+    font-size: 14px;
+  }
+  .contact-panel {
+    gap: 30px;
+  }
+  .contact-copy h2 {
+    font-size: 34px;
+  }
+  .contact-copy .eyebrow {
+    font-size: 10px;
+  }
+  .contact-form {
+    padding: 21px 17px;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .form-field input,
+  .form-field textarea {
+    font-size: 16px;
+  }
+  .form-field label {
+    font-size: 13px;
+  }
+  .form-heading .small-label {
+    font-size: 11px;
+  }
+  .footer-inner {
+    flex-wrap: wrap;
+    padding-block: 26px;
+    gap: 22px;
+  }
+  .footer-inner > p {
+    order: 3;
+    width: 100%;
+    font-size: 11px;
+  }
+  .back-to-top {
+    margin-left: auto;
+    font-size: 10px;
+  }
+}

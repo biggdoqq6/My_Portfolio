@@ -1,0 +1,161 @@
+.hero {
+  position: relative;
+  overflow: clip;
+  background: radial-gradient(ellipse at 76% 45%, #f1eae0 0, transparent 52%);
+}
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(32px, 4vw, 64px);
+  padding-block: clamp(50px, 5vw, 82px) 24px;
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+.hero-greeting {
+  display: flex;
+  align-items: center;
+  gap: .28em;
+  font-size: clamp(18px, 1.45vw, 22px);
+  font-weight: 480;
+  letter-spacing: -.026em;
+}
+.hero-greeting .sunburst {
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  color: var(--signal);
+}
+.hero-greeting strong { font-weight: 650; }
+.hero h1 {
+  font-size: min(6vw, 86px);
+  font-weight: 635;
+  letter-spacing: -.048em;
+  line-height: 1.06;
+  margin: 20px 0 30px;
+}
+.hero h1 em, .section-heading em, .philosophy-card em {
+  font-family: var(--editorial);
+  font-weight: 400;
+  letter-spacing: -.042em;
+  color: var(--accent);
+}
+.hero h1 em {
+  font-size: 1.02em;
+  line-height: 0.9;
+}
+.hero-role {
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.45;
+  font-weight: 590;
+  letter-spacing: -.013em;
+  text-wrap: balance;
+}
+.hero-description {
+  margin: 13px 0 32px;
+  max-width: 46ch;
+  font-size: clamp(16px, 1.16vw, 17px);
+  color: var(--muted);
+  line-height: 1.7;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.hero-actions .button {
+  font-size: 15px;
+  min-height: 54px;
+}
+.hero-bottom {
+  position: relative;
+  padding-block: 16px 32px;
+}
+.scroll-cue {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  padding-block: 5px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+.scroll-cue svg {
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  transition: transform 180ms ease;
+}
+.scroll-cue:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+.scroll-cue:is(:hover, :focus-visible) svg {
+  transform: translateY(3px);
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: var(--signal);
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root block);
+      transform-origin: left;
+    }
+  }
+}
+@keyframes reading-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (max-width: 1099px) {
+  .hero-layout { gap: 28px; }
+  .hero h1 { font-size: 5.8vw; }
+  .hero-actions .button { padding-inline: 20px; gap: 13px; }
+}
+@media (max-width: 899px) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    gap: 48px;
+  }
+  .hero-content { max-width: 640px; }
+  .hero-greeting, .hero-actions { justify-content: center; }
+  .hero-greeting .sunburst { width: 21px; height: 21px; margin-right: 5px; }
+  .hero h1 { font-size: min(10.5vw, 72px); }
+  .hero-description { margin-inline: auto; }
+  .hero-bottom { text-align: center; }
+}
+@media (max-width: 699px) {
+  .hero-layout { padding-block: 36px 0; gap: 37px; }
+  .hero-greeting { font-size: 18px; }
+  .hero h1 {
+    font-size: min(12.1vw, 66px);
+    margin-block: 13px 20px;
+  }
+  .hero-role { font-size: 16px; }
+  .hero-description {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-block: 12px 24px;
+  }
+  .hero-actions { gap: 12px; }
+  .hero-actions .button {
+    font-size: 14px;
+    min-height: 49px;
+    padding: 12px 16px;
+    gap: 9px;
+  }
+  .hero-bottom { padding-block: 16px; }
+}
+@media (max-width: 355px) {
+  .hero-actions .button { padding-inline: 11px; font-size: 13px; }
+  .hero-actions { gap: 8px; }
+}

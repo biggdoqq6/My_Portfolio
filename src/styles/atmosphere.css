@@ -1,0 +1,86 @@
+/* The page keeps native scrolling. Only decorative layers follow its progress. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero { view-timeline: --hero block; }
+    .hero-portrait .portrait-orbit {
+      animation: orbit-exit linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 85%;
+    }
+    .hero-greeting .sunburst {
+      animation: sun-turn linear both;
+      animation-timeline: --hero;
+      animation-range: exit;
+    }
+    .section-heading { view-timeline: --headline block; }
+    .title-line {
+      animation: settle-type linear both;
+      animation-timeline: --headline;
+      animation-range: entry 0% cover 28%;
+    }
+    .philosophy-card { view-timeline: --quote block; }
+    .philosophy-star {
+      animation: sun-turn linear both;
+      animation-timeline: --quote;
+    }
+    .skill-reveal { view-timeline: --skill block; }
+    .skill-icon {
+      animation: icon-land linear both;
+      animation-timeline: --skill;
+      animation-range: entry 0% cover 32%;
+    }
+    .project-stage { view-timeline: --work block; }
+    .project-window {
+      animation: frame-in linear both;
+      animation-timeline: --work;
+      animation-range: entry 0% cover 47%;
+    }
+    .project-stage::before {
+      animation: arc-drift linear both;
+      animation-timeline: --work;
+    }
+    .timeline { view-timeline: --study block; }
+    .timeline::after {
+      animation: trace-education linear both;
+      animation-timeline: --study;
+      animation-range: entry 0% cover 64%;
+    }
+    .contact-panel { view-timeline: --letter block; }
+    .mail-sheet {
+      animation: open-letter linear both;
+      animation-timeline: --letter;
+      animation-range: entry 15% cover 50%;
+    }
+  }
+}
+@keyframes orbit-exit {
+  from { translate: 0; rotate: 0deg; }
+  to { translate: 0 9%; rotate: -12deg; }
+}
+@keyframes sun-turn {
+  to { rotate: 135deg; }
+}
+@keyframes settle-type {
+  from { translate: 0 .25em; }
+  to { translate: 0 0; }
+}
+@keyframes icon-land {
+  from { scale: .78; rotate: -15deg; }
+  to { scale: 1; rotate: 0deg; }
+}
+@keyframes frame-in {
+  from { translate: 0 12%; scale: .88; rotate: x 13deg; }
+  to { translate: 0 0; scale: 1; rotate: x 0deg; }
+}
+@keyframes arc-drift {
+  from { translate: 0 13%; }
+  to { translate: 0 -12%; }
+}
+@keyframes trace-education {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes open-letter {
+  from { transform: translate3d(0, 12%, 4px); }
+  to { transform: translate3d(0, -30%, 4px); }
+}

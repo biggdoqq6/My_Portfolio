@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@import "../styles/base.css";
+@import "../styles/sections.css";
+@import "../styles/visuals.css";
+@import "../styles/hero.css";
+@import "../styles/portrait.css";
+@import "../styles/responsive.css";
+@import "../styles/atmosphere.css";
+@import "../styles/details.css";
+@import "../styles/projects.css";
+
+:root {
+  color-scheme: light;
+  --background: #faf9f6;
+  --surface: #fff;
+  --surface-muted: #f0eee9;
+  --foreground: #211f1c;
+  --muted: #5c5954;
+  --border: #dfdcd5;
+  --border-strong: #c5c0b7;
+  --accent: #ad3c0a;
+  --signal: #eb5a17;
+  --accent-soft: #ffeadb;
+  --accent-border: #f0c5ac;
+  --shadow-tint: #38281a12;
+  --ease-out: cubic-bezier(.2,.78,.24,1);
+  --editorial: Georgia, "Times New Roman", serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-geist-mono);
+}

@@ -332,7 +332,7 @@ export const portfolio: PortfolioContent = {
     title: "Let’s talk.",
     description:
       "Have an idea, a question, or a learning opportunity? I’m interested in conversations about software, AI, automation, and useful digital products.",
-    email: null,
+    email: process.env.CONTACT_EMAIL?.trim() || null,
     socialLinks: [
       { kind: "github", label: "GitHub", url: null },
       { kind: "linkedin", label: "LinkedIn", url: null },

@@ -22,8 +22,9 @@ export function createContactDraft(
     return { ok: false, reason: "invalid" };
   const subject = `Portfolio enquiry from ${name}`;
   const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+  const address = encodeURIComponent(recipient).replace("%40", "@");
   return {
     ok: true,
-    url: `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    url: `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
   };
 }

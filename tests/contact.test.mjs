@@ -41,7 +41,7 @@ test("a configured recipient produces a correctly addressed email draft", () => 
   assert.equal(result.ok, true);
   const url = new URL(result.url);
   assert.equal(url.protocol, "mailto:");
-  assert.equal(decodeURIComponent(url.pathname), "owner@example.com");
+  assert.equal(url.pathname, "owner@example.com");
   assert.equal(
     url.searchParams.get("subject"),
     "Portfolio enquiry from A visitor",

@@ -40,7 +40,9 @@ The site uses Next.js 16 App Router, React, TypeScript, Tailwind CSS, Motion, an
 
 Edit [portfolio.ts](src/data/portfolio.ts) to change the text and links. Project screenshots live in `public/projects/`. Set each project's `thumbnail.src` to its public path, such as `/projects/heang-store.png`, and provide descriptive alt text. The hero uses `public/images/heang-cutout.png`.
 
-The **Prepare email** button stays disabled until `contact.email` contains a valid recipient address. When configured, the form validates the input and opens a draft in the visitor’s email app. The visitor sends it there. The site does not store messages. Any configured recipient address will be public.
+Set `CONTACT_EMAIL` in `.env.local` at the project root and in the Vercel production environment. Rebuild after changing it. The address appears publicly in the Contact section. Leave the variable unset to hide the email link and disable **Prepare email**.
+
+The form validates the input and opens a draft in the visitor’s email app. The visitor sends it there. The site does not store messages.
 
 ## Verify changes
 

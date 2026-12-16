@@ -1,5 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { existsSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
+import { hasContactEmail } from "../../src/lib/contact";
+
+if (existsSync(".env.local")) process.loadEnvFile(".env.local");
+const recipient = process.env.CONTACT_EMAIL?.trim() || null;
 
 for (const [name, width, height] of [
   ["mobile", 375, 812],
@@ -98,7 +103,7 @@ test("desktop CTAs scroll to the correct section and update navigation", async (
   await expect(page).toHaveURL(/#contact$/);
   await expect(
     page.getByRole("button", { name: "Prepare email" }),
-  ).toBeDisabled();
+  ).toBeVisible();
 });
 
 test("mobile navigation supports Escape, focus return and link selection", async ({
@@ -132,7 +137,7 @@ test("mobile navigation supports Escape, focus return and link selection", async
   );
 });
 
-test("contact form validates fields and does not claim an unconfigured message was sent", async ({
+test("contact form validates fields and uses the configured recipient", async ({
   page,
 }) => {
   await page.goto("/#contact");
@@ -154,13 +159,23 @@ test("contact form validates fields and does not claim an unconfigured message w
   expect(
     await form.evaluate((element: HTMLFormElement) => element.checkValidity()),
   ).toBe(true);
-  await expect(
-    page.getByRole("button", { name: "Prepare email" }),
-  ).toBeDisabled();
-  await form.evaluate((element: HTMLFormElement) => element.requestSubmit());
-  await expect(page.getByRole("status")).toHaveText(
-    "Contact details coming soon",
-  );
+  const submit = form.getByRole("button", { name: "Prepare email" });
+  const emailLink = page.locator('#contact a[href^="mailto:"]');
+  if (hasContactEmail(recipient)) {
+    await expect(emailLink).toHaveAttribute("href", `mailto:${recipient}`);
+    await expect(emailLink).toContainText(recipient);
+    await expect(submit).toBeEnabled();
+    await expect(form).toContainText("opens your email app");
+    // Exercise the submit handler without opening an external email client.
+    await form.getByLabel("Your message").fill("   ");
+    await submit.click();
+    await expect(form.getByRole("status")).toContainText("Please enter");
+  } else {
+    await expect(emailLink).toHaveCount(0);
+    await expect(submit).toBeDisabled();
+    await form.evaluate((element: HTMLFormElement) => element.requestSubmit());
+    await expect(form.getByRole("status")).toHaveText("Contact details coming soon");
+  }
 });
 
 test("reduced motion disables background loops, parallax and smooth scrolling", async ({

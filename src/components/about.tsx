@@ -1,8 +1,21 @@
-import { Compass, GraduationCap, Lightbulb } from "lucide-react";
+import {
+  AppWindow, Bot, Boxes, Clapperboard, CodeXml, Compass, GraduationCap,
+  Lightbulb, ShieldCheck, Terminal, type LucideIcon,
+} from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "./section-heading";
 import { Sunburst } from "./sunburst";
 import { Reveal } from "./reveal";
+
+const interestIcons: Record<string, LucideIcon> = {
+  "Software Development": CodeXml,
+  "Web Development": AppWindow,
+  "AI & Automation": Bot,
+  "Video Processing": Clapperboard,
+  "Developer Tools": Terminal,
+  "Networking & Cybersecurity": ShieldCheck,
+  "Digital Products": Boxes,
+};
 
 export function About() {
   const { about, profile } = portfolio;
@@ -57,11 +70,15 @@ export function About() {
         <Reveal className="about-interests">
           <h3 className="small-label mono">{about.interests.title}</h3>
           <ul className="interest-list">
-            {about.interests.items.map((interest) => (
-              <li className="tag" key={interest}>
-                {interest}
-              </li>
-            ))}
+            {about.interests.items.map((interest) => {
+              const Icon = interestIcons[interest] ?? CodeXml;
+              return (
+                <li key={interest}>
+                  <Icon size={17} aria-hidden="true" />
+                  {interest}
+                </li>
+              );
+            })}
           </ul>
         </Reveal>
       </div>

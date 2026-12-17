@@ -1,122 +1,197 @@
 .hero-portrait {
+  --dx: 0px;
+  --dy: 0px;
   position: relative;
-  width: 100%;
-  max-width: 600px;
+  isolation: isolate;
+  display: block;
+  width: min(100%, max(320px, 100svh - 151px));
   aspect-ratio: 1;
   margin-inline: auto;
-  perspective: 1100px;
-  isolation: isolate;
-  container-type: inline-size;
-}
-
-.portrait-halo {
-  position: absolute;
-  inset: 3% -3% -3%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, #f9d1ad, #f9e7d5b3 68%, transparent);
-  mask-image: linear-gradient(black 82%, transparent);
-  animation: portrait-glow 8s ease-in-out infinite;
-}
-.portrait-halo::before,
-.portrait-halo::after {
-  content: "";
-  position: absolute;
-  inset: 4%;
-  border: 1px solid #b49b7a55;
-  border-radius: 50%;
-}
-.portrait-halo::after {
-  inset: 0;
+  padding: 0;
   border: none;
-  background: repeating-conic-gradient(#94724a60 0 .22deg, transparent .22deg 2.5deg);
-  mask-image: radial-gradient(closest-side,transparent 98%, #000 98%, #000 99%, transparent 99%);
+  background: none;
+  overflow: visible;
+  touch-action: manipulation;
+  user-select: none;
+  outline-offset: -3px;
 }
-.portrait-orbit {
+.hero-portrait:disabled { cursor: default; }
+.hero-portrait > *,
+.portrait-frame canvas {
   position: absolute;
-  width: 127%;
-  height: 127%;
-  top: -10%;
-  left: -13.5%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  mask-image: linear-gradient(to bottom, #000 67%, transparent 87%);
-  opacity: 0;
-  transition: opacity 480ms ease;
 }
-
-.portrait-orbit-fallback {
-  position: absolute;
-  inset: 16% -3% 9%;
-  transform: rotate(-34deg);
-  background: conic-gradient(#d8d5ce, #9c9890, white, #c2bdb4, #d8d5ce);
-  border-radius: 50%;
-  mask-image: radial-gradient(ellipse closest-side, transparent 73%, #000 74%);
-  transition: opacity 280ms ease;
-}
-
-.portrait-orbit[data-ready] { opacity: 1; }
-.portrait-orbit[data-ready] + .portrait-orbit-fallback { opacity: 0; }
-
 .portrait-frame {
+  transform: translate(calc(var(--dx) * .34), calc(var(--dy) * .34));
+}
+/* Match the 600-unit canvas composition so switching layers never changes the crop. */
+.portrait-frame img {
   position: absolute;
-  inset: 0 4% -2%;
-  z-index: 2;
-  margin: 0;
-  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  transition: transform 220ms cubic-bezier(.2,.8,.2,1);
-  transform-style: preserve-3d;
+  top: 2.8333%;
+  height: 94.3333%;
+  width: auto;
+  transform: translateX(-50%);
 }
 .portrait-photo {
-  object-fit: contain;
-  object-position: center bottom;
-  mask-image: linear-gradient(to bottom, #000 79%, #0009 91%, transparent 99.8%);
-  filter: drop-shadow(0 12px 20px #46250e1f);
-  transform-origin: center bottom;
-  transform: translateY(0) scale(1);
-  transition: transform 450ms cubic-bezier(.2,.8,.2,1);
-  user-select: none;
+  left: 46.8333%;
+  mask-image: linear-gradient(#000 84.45%, #000a 91.96%, transparent 99.47%);
 }
-.code-key {
+.portrait-ink {
+  left: 49%;
+  mask-image: linear-gradient(#000 96.11%, #000a 98.14%, transparent 100%);
+}
+.portrait-ink, .portrait-frame canvas { opacity: 0; }
+.hero-portrait:is([data-view="ink"], [data-view="painting"]) .portrait-photo { opacity: 0; }
+.hero-portrait[data-view="ink"] .portrait-ink,
+.hero-portrait[data-view="painting"] canvas { opacity: 1; }
+
+/* The illustration is also the first frame before hydration. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hero-portrait:not([data-view]) .portrait-photo { opacity: 0; }
+  .hero-portrait:not([data-view]) .portrait-ink { opacity: 1; }
+}
+
+.ink-sky > * { position: absolute; }
+.ink-sky {
+  --sun-tone: 16;
+  --sun-glow: .33;
+  --sun-x: 0%;
+  --sun-y: 0%;
+}
+.ink-sky::before {
+  content: "";
   position: absolute;
-  left: 6%;
-  bottom: 18%;
-  width: 14%;
+  inset: -27% -48% 8% -39%;
+  background: radial-gradient(ellipse closest-side at 61% 49%, hsl(var(--sun-tone) 100% 65% / .23), transparent);
+}
+.sun-track {
+  top: 10%;
+  left: 40%;
+  width: 49%;
   aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  z-index: 3;
-  color: var(--foreground);
-  background: linear-gradient(135deg,#fff 30%,#ece9e3);
-  border: 2px solid #ffffffdf;
-  border-radius: 3.5cqw;
-  box-shadow:
-    inset -1px -3px 5px #a89c8742,
-    0 .6cqw #e7e3dc, 0 1.1cqw #d0c8bf, 0 1.4cqw #aaa296,
-    0 3cqw 4cqw -1cqw #42250430;
-  transform: rotateY(23deg) rotateX(8deg) rotateZ(-16deg);
-  animation: float-key 5.4s ease-in-out infinite;
-  pointer-events: none;
+  transform: translate(var(--sun-x), var(--sun-y));
+  transition: transform 5s linear;
 }
-.code-key svg {
-  width: 57%;
-  height: auto;
+.ink-sun, .ink-sun::before, .ink-sun::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
 }
-.hero-portrait[data-playing="false"] :is(.portrait-halo, .code-key) {
+.ink-sun {
+  background:
+    radial-gradient(ellipse at 32% 12%, #fa4b1a44, transparent 70%),
+    linear-gradient(174deg, hsl(var(--sun-tone) 87% 49%), #f57838 53%, #ffba67 84%, #ffca7100);
+  box-shadow: 0 0 95px 20px rgb(255 164 74 / var(--sun-glow));
+  animation: sun-warmth 12s ease-in-out infinite alternate;
+}
+.ink-sun::before {
+  background: url("/images/paper-grain.webp") repeat;
+  background-size: 264px;
+  mix-blend-mode: soft-light;
+  opacity: .62;
+}
+.ink-sun::after {
+  inset: 13% -12% 0;
+  background: url("/images/river-mist.webp") center / 115% 40% no-repeat;
+  animation: sun-wisp 12s ease-in-out infinite alternate;
+  opacity: .72;
+}
+.sun-track::before, .sun-track::after {
+  position: absolute;
+  content: "";
+  inset: -5%;
+  border-radius: 50%;
+  border: 1px solid #c887425c;
+  mask-image: linear-gradient(150deg, #000 18%, #0002 56%, transparent 80%);
+}
+.sun-track::after {
+  inset: -9%;
+  border-color: #c9894438;
+  mask-image: linear-gradient(240deg, #000 10%, transparent 61%);
+}
+.ridge {
+  width: max(78vw, 157%);
+  height: 94%;
+  left: 50%;
+  top: 17%;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  clip-path: inset(0 2%);
+  mask-repeat: no-repeat;
+  mask-image: linear-gradient(90deg, transparent 14%, #0003 22%, black 35%, black 96%, transparent),
+              linear-gradient(black 52%, transparent 98%);
+  mask-composite: intersect;
+  transform: translate(calc(-50% - var(--dx) * var(--depth)), calc(var(--dy) * var(--depth) * -1));
+  transition: transform 450ms var(--ease-out);
+}
+.distant-peaks {
+  --depth: .5;
+  --drift: 18%;
+  background-image: url("/images/distant-peaks.webp");
+  opacity: .84;
+}
+.pine-ridges {
+  --depth: 1;
+  --drift: 11%;
+  background-image: url("/images/pine-ridges.webp");
+  opacity: .86;
+}
+.pine-woods {
+  opacity: .88;
+  --depth: 1.6;
+  --drift: 5%;
+  background-image: url("/images/pine-woods.webp");
+}
+.valley-mist {
+  background: url("/images/river-mist.webp") center / 100% 100% no-repeat;
+  width: 152%;
+  height: 28%;
+  left: -23%;
+  animation: valley-breeze 18s ease-in-out infinite alternate;
+}
+.high-mist { top: 31%; animation-delay: -9s; }
+.low-mist { top: 54%; animation-duration: 14s; animation-direction: alternate-reverse; }
+.portrait-birds {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: #322920;
+}
+.portrait-birds path:nth-child(n+4) { opacity: .83; }
+.portrait-birds path:nth-child(n+9) { opacity: .57; }
+.hero-portrait[data-playing="false"] .ink-sky :is(.valley-mist, .ink-sun),
+.hero-portrait[data-playing="false"] .ink-sun::after {
   animation-play-state: paused;
 }
-@media (hover: hover) and (pointer: fine) and (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
-  .hero-portrait[data-playing="true"]:hover .portrait-photo {
-    transform: translateY(-11px) scale(1.025);
-  }
+@keyframes sun-warmth {
+  from { transform: translateY(1%); opacity: .93; }
+  to { transform: translateY(-2%); opacity: 1; }
 }
-@keyframes portrait-glow {
-  50% { transform: translate(12px, -6px) scale(1.08); }
+@keyframes sun-wisp {
+  from { transform: translate(-16%, 10%); }
+  to { transform: translate(27%, 0%); }
 }
-@keyframes float-key {
-  50% { transform: translate3d(-4%, -12%, 12px) rotateY(-9deg) rotateX(15deg) rotateZ(-8deg); }
+@keyframes valley-breeze {
+  from { transform: translate(-21%, 4%); opacity: .64; }
+  55% { opacity: 1; }
+  to { transform: translate(24%, -9%); opacity: .84; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-frame { transition: transform 180ms ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-portrait > * { transform: none; }
 }
 @media (max-width: 899px) {
-  .hero-portrait { max-width: 460px; width: 88%; }
-}
-@media (max-width: 699px) {
-  .hero-portrait { max-width: 380px; width: 92%; }
+  .hero-portrait {
+    grid-row: 1;
+    width: min(96vw, 475px);
+    margin-inline: 0;
+  }
+  .ridge { mask-image: linear-gradient(black 42%, transparent 89%); }
 }

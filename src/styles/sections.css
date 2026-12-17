@@ -2,6 +2,23 @@
   position: relative;
   padding: clamp(90px, 8vw, 130px) 0;
   border-top: 1px solid var(--border);
+  isolation: isolate;
+}
+#about {
+  background: url("/images/wind.svg") right -40px top -75px / min(52vw, 890px) auto no-repeat,
+    radial-gradient(ellipse at top right, #f5e4ce, transparent 50%), var(--background);
+}
+#education {
+  background: linear-gradient(110deg, #f5dfc3, #faf2e5 58%, #faf0df);
+}
+#education::before {
+  content: "";
+  position: absolute;
+  inset: 42% 0 0;
+  background: url("/images/pine-ridges.webp") left center / max(750px, 75%) 100% no-repeat;
+  mask-image: linear-gradient(90deg, #000, transparent 54%);
+  opacity: .37;
+  z-index: -1;
 }
 .section-heading {
   margin-bottom: 48px;
@@ -42,7 +59,8 @@
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: clamp(22px, 3vw, 34px);
-  background: var(--surface-muted);
+  background: linear-gradient(115deg, #f4d6b4, #ffebcc);
+  border-color: #e7c4a0;
   position: relative;
   overflow: hidden;
 }
@@ -61,8 +79,8 @@
   right: 17px;
   top: 50%;
   translate: 0 -50%;
-  color: var(--border-strong);
-  opacity: .65;
+  color: #ea6418;
+  opacity: .89;
 }
 .about-details {
   padding-top: 2px;
@@ -88,9 +106,10 @@
   border-radius: 50%;
 }
 .about-detail h3 {
-  font-size: 18px;
-  font-weight: 650;
-  margin-bottom: 10px;
+  font-size: 20px;
+  letter-spacing: -.022em;
+  font-weight: 620;
+  margin-bottom: 6px;
 }
 .about-detail p {
   color: var(--muted);
@@ -125,18 +144,20 @@
 .interest-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 17px;
+  gap: 16px 25px;
+  margin-top: 20px;
   padding: 0;
   list-style: none;
 }
-.interest-list .tag {
-  font-family: var(--font-body), sans-serif;
-  font-size: 13px;
-  border-radius: 999px;
-  background: transparent;
-  padding: 7px 14px;
+.interest-list li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 520;
+  line-height: 1.5;
 }
+.interest-list svg { color: var(--accent); }
 
 .tag {
   font-family: var(--font-geist-mono), monospace;
@@ -233,7 +254,18 @@
   line-height: 1.75;
 }
 .contact-section {
-  background: var(--surface-muted);
+  background: radial-gradient(ellipse at 12% 60%, #29494a, transparent 60%), var(--night);
+  border-color: transparent;
+}
+.contact-section::before {
+  content: "";
+  position: absolute;
+  inset: 36% 0 0;
+  background: url("/images/pine-woods.webp") left bottom / 78% 134% no-repeat;
+  z-index: -1;
+  filter: brightness(.36);
+  opacity: .72;
+  mask-image: linear-gradient(90deg, #000, transparent 73%);
 }
 .contact-panel {
   display: grid;
@@ -257,8 +289,46 @@
   align-items: center;
   gap: 14px;
   font-size: 14px;
-  margin-top: 32px;
+  flex: 1;
+  font-weight: 570;
   overflow-wrap: anywhere;
+}
+.email-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #fdf2d952;
+}
+.contact-method:hover { color: var(--amber); }
+.copy-email {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff54;
+  border-radius: 50%;
+  color: var(--surface);
+}
+.copy-email:is(:hover, :focus-visible) { background: #ffffff1f; }
+.site-footer :focus-visible { outline-color: var(--amber); }
+.copy-email span:not(:empty) {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 9px);
+  width: max-content;
+  max-width: 210px;
+  padding: 6px 12px;
+  color: var(--night);
+  background: var(--background);
+  border-radius: 8px;
+  font-size: 13px;
+}
+@media (scripting: none) {
+  .copy-email { display: none; }
 }
 .contact-method > svg:last-child {
   margin-left: auto;
@@ -302,7 +372,7 @@
   border-color: var(--signal);
 }
 .contact-form {
-  background: var(--surface);
+  background: #fffaf1;
   padding: clamp(24px, 3vw, 40px);
   border: 1px solid var(--border);
   border-radius: 22px;
@@ -339,8 +409,8 @@
 .form-field textarea {
   width: 100%;
   min-width: 0;
-  background: var(--background);
-  border: 1px solid var(--border);
+  background: #fffefb;
+  border: 1px solid #c6b8a4;
   border-radius: 6px;
   padding: 13px 12px;
   color: var(--foreground);
@@ -372,7 +442,7 @@
   box-shadow: none;
 }
 .form-note {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   text-align: center;
   line-height: 1.75;
@@ -387,8 +457,9 @@
   margin-top: 16px;
 }
 .site-footer {
-  background: var(--surface-muted);
-  border-top: 1px solid var(--border);
+  color: var(--background);
+  background: #102326;
+  border-top: 1px solid #ffffff27;
 }
 .footer-inner {
   padding-block: 33px;
@@ -401,16 +472,30 @@
   font-size: 24px;
 }
 .footer-inner > p {
-  font-size: 12px;
-  color: var(--muted);
+  font-size: 13px;
+  color: var(--moonlight);
 }
 .back-to-top {
   display: inline-flex;
   align-items: center;
   gap: 14px;
   font-size: 11px;
-  color: var(--foreground);
+  color: var(--background);
 }
 .back-to-top:hover {
-  color: var(--accent);
+  color: var(--amber);
+}
+@media (max-width: 699px) {
+  #about { background-size: 68vw auto, cover, auto; background-position: right -12vw top -24px, center, center; }
+  #education::before { opacity: .17; }
+  .philosophy-star { width: 13%; right: 5%; }
+  .philosophy-card p { font-size: clamp(20px, 5.9vw, 28px); }
+  .interest-list { gap: 12px 19px; }
+  .email-row { gap: 9px; }
+  .contact-method { font-size: 14px; gap: 10px; }
+  .contact-method > svg:last-child { display: none; }
+}
+@media (max-width: 379px) {
+  .contact-method .contact-icon { display: none; }
+  .philosophy-star { opacity: .27; }
 }

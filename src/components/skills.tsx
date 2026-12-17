@@ -34,6 +34,7 @@ export function Skills() {
       <div className="container skills-layout">
         <Reveal>
           <SectionHeading id="skills-title" {...skills} />
+          <div className="skills-landscape" aria-hidden="true" />
         </Reveal>
         <div className="skills-grid">
           {skills.categories.map((category) => {

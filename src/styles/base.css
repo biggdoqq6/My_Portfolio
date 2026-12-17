@@ -13,6 +13,15 @@ body {
   font-size: 16px;
   line-height: 1.65;
 }
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  pointer-events: none;
+  background: url("/images/paper-grain.webp") repeat;
+  opacity: .035;
+}
 h1, h2, h3, h4, .brand, .philosophy-card p {
   font-family: var(--font-body), sans-serif;
   text-wrap: balance;
@@ -56,7 +65,8 @@ main:focus {
   display: none !important;
 }
 .container {
-  width: min(1240px, calc(100% - 96px));
+  width: min(1260px, 89vw);
+  max-width: none;
   margin-inline: auto;
 }
 .mono {
@@ -83,7 +93,7 @@ main:focus {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 650;
   letter-spacing: 0.12em;
   color: var(--muted);
@@ -97,7 +107,7 @@ main:focus {
 }
 .eyebrow > span::after {
   content: "";
-  width: 34px;
+  width: 42px;
   height: 1px;
   background: var(--signal);
   transform-origin: left;
@@ -145,8 +155,8 @@ main:focus {
 }
 .button-primary {
   color: var(--surface);
-  background: var(--foreground);
-  box-shadow: 0 4px 10px #20190c0c;
+  background: var(--night);
+  box-shadow: 0 5px 12px #20190c12;
 }
 .button-primary:hover:not(:disabled) {
   background: var(--accent);
@@ -163,7 +173,7 @@ main:focus {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--background) 88%, transparent);
+  background: color-mix(in srgb, var(--background) 91%, transparent);
   backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
 }
@@ -185,7 +195,7 @@ main:focus {
   flex-shrink: 0;
 }
 .wordmark {
-  width: 4.1em;
+  width: 3.75em;
   height: auto;
 }
 .wordmark-stroke {
@@ -205,8 +215,8 @@ main:focus {
   grid-auto-columns: 1fr;
   padding: 5px;
   margin-right: -20px;
-  font-size: 14px;
-  font-weight: 530;
+  font-size: 15px;
+  font-weight: 550;
 }
 .nav-indicator {
   position: absolute;
@@ -219,7 +229,7 @@ main:focus {
 .nav-indicator::before {
   content: "";
   height: 3px;
-  width: 20px;
+  width: 26px;
   background: var(--signal);
   border-radius: 2px;
 }
@@ -308,9 +318,6 @@ main:focus {
   *::after {
     animation: none !important;
     transition-duration: 0.01ms !important;
-  }
-  .portrait-frame {
-    transform: none !important;
   }
   .project-card,
   .project-thumbnail > img,

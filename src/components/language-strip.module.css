@@ -28,10 +28,11 @@
   min-width: 88px;
   max-width: 114px;
   min-height: 96px;
-  background: var(--surface);
+  background: #f9f0dd;
+  color: var(--night);
   border: 1px solid var(--border);
   box-shadow: 0 4px 10px -4px var(--shadow-tint);
-  border-radius: 17px;
+  border-radius: 13px;
   font-size: 13px;
   font-weight: 550;
   letter-spacing: -.015em;

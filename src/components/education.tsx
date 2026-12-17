@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, GraduationCap } from "lucide-react";
+import { CodeXml, GraduationCap } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "./section-heading";
 import { Reveal } from "./reveal";
@@ -19,7 +19,7 @@ export function Education() {
         <div className="timeline">
           {entries.map((entry, index) => {
             const Icon =
-              entry.kind === "education" ? GraduationCap : BriefcaseBusiness;
+              entry.kind === "education" ? GraduationCap : CodeXml;
             return (
               <Reveal key={entry.id} delay={index * 0.06}>
                 <article className="timeline-entry">
@@ -28,7 +28,7 @@ export function Education() {
                   </span>
                   <div className="timeline-content">
                     <div className="timeline-meta mono">
-                      <span>{entry.kind.toUpperCase()}</span>
+                      <span>{entry.kind === "education" ? "UNIVERSITY" : "PERSONAL PROJECTS"}</span>
                       <span>{entry.period}</span>
                     </div>
                     <h3>{entry.title}</h3>

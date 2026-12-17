@@ -26,21 +26,6 @@ async function hoverProjectCorner(card: Locator) {
 test("desktop tilt stays bounded and resets; project thumbnails zoom on hover", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
-  const visual = page.locator(".hero-portrait");
-  const scene = page.locator(".portrait-frame");
-  await expect.poll(() => tilt(scene)).toEqual([0, 0]);
-  const heroBox = (await visual.boundingBox())!;
-  await visual.hover({ position: { x: heroBox.width - 25, y: 25 } });
-  await expect.poll(async () =>
-    (await tilt(scene)).every((angle) => Math.abs(angle) > 1 && Math.abs(angle) <= 4),
-  ).toBe(true);
-  const photo = visual.locator(".portrait-photo");
-  await expect.poll(async () => (await transform(photo)).scale).toBeCloseTo(1.025, 3);
-  await expect.poll(async () => (await transform(photo)).y).toBeCloseTo(-11, 1);
-  await page.mouse.move(10, 10);
-  await expect.poll(() => tilt(scene)).toEqual([0, 0]);
-  await expect.poll(async () => (await transform(photo)).scale).toBe(1);
-
   const card = page.locator(".project-card").first();
   await hoverProjectCorner(card);
   await expect.poll(async () =>
@@ -87,6 +72,9 @@ test("skill/software cards and CTA arrows give subtle hover feedback", async ({ 
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
   const cta = page.getByRole("link", { name: "View Projects", exact: true });
+  // Hover after the entrance has settled so Playwright won't scroll a moving target.
+  await expect(page.locator(".hero-content > div").last()).toHaveCSS("transform", "none");
+  await expect(cta).toBeInViewport({ ratio: 1 });
   await cta.hover();
   await expect.poll(async () => (await transform(cta.locator("svg"))).x).toBe(3);
   for (const [cardSelector, iconSelector] of [
@@ -140,7 +128,7 @@ test("tablet mouse input never enables desktop tilt or screenshot zoom", async (
   await page.setViewportSize({ width: 768, height: 1024 });
   await page.goto("/");
   await page.locator(".hero-portrait").hover({ position: { x: 25, y: 25 } });
-  expect(await tilt(page.locator(".portrait-frame"))).toEqual([0, 0]);
+  expect((await transform(page.locator(".portrait-frame"))).scale).toBe(1);
   expect((await transform(page.locator(".portrait-photo"))).scale).toBe(1);
   const card = page.locator(".project-card").first();
   await card.hover({ position: { x: 25, y: 25 } });
@@ -162,9 +150,7 @@ test("changing to reduced motion immediately resets tilt, zoom and all hover mov
   await expect.poll(async () => (await transform(card)).y).toBe(0);
   expect((await transform(card.locator("img"))).scale).toBe(1);
   await expect(page.locator(".hero-portrait")).toHaveAttribute("data-playing", "false");
-  expect(await page.locator(".portrait-halo").evaluate((node) =>
-    getComputedStyle(node).animationName,
-  )).toBe("none");
+  await expect(page.locator(".portrait-birds path").first()).toHaveCSS("animation-name", "none");
   for (const [cardSelector, iconSelector] of [
     [".skill-card", ".skill-icon"],
     [".software-project-card", ".software-project-icon"],
@@ -185,39 +171,86 @@ test("changing to reduced motion immediately resets tilt, zoom and all hover mov
   ).toBe(true);
 });
 
-test("portrait runs automatically without a playback button and resumes when visible", async ({ page }) => {
+test("the Ink Wash introduction settles on the photo and pointer strokes dry away", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   const portrait = page.locator(".hero-portrait");
-  await expect(portrait).toHaveAttribute("data-playing", "true");
-  const supportsWebGL = await page.evaluate(() =>
-    Boolean(document.createElement("canvas").getContext("webgl2")),
-  );
-  if (supportsWebGL) {
-    // A shader link failure must not silently substitute the static fallback.
-    await expect(portrait.locator("canvas")).toHaveAttribute("data-ready", "true");
-    await expect(portrait.locator("canvas")).toHaveCSS("opacity", "1");
-  } else {
-    await expect(portrait.locator(".portrait-orbit-fallback")).toHaveCSS("opacity", "1");
-  }
-
+  await expect(portrait).toBeEnabled();
+  await expect(portrait).toHaveAttribute("data-view", "painting");
+  await expect(portrait).toHaveAttribute("data-view", "photo");
+  await expect(portrait.locator(".portrait-photo")).toHaveCSS("opacity", "1");
   await expect(portrait.locator("button")).toHaveCount(0);
-  await page.locator("#projects").scrollIntoViewIfNeeded();
-  await expect(portrait).not.toBeInViewport();
-  await expect(portrait).toHaveAttribute("data-playing", "false");
-  await expect(portrait.locator(".code-key")).toHaveCSS("animation-play-state", "paused");
-  await page.locator("#home").scrollIntoViewIfNeeded();
-  await expect(portrait).toBeInViewport();
-  await expect(portrait.locator(".code-key")).toHaveCSS("animation-play-state", "running");
-  await expect(portrait).toHaveAttribute("data-playing", "true");
+  const box = (await portrait.boundingBox())!;
+  await page.mouse.move(box.x + box.width * .45, box.y + box.height * .32);
+  await expect(portrait).toHaveAttribute("data-view", "painting");
+  const canvas = portrait.locator("canvas");
+  await expect(canvas).toHaveCSS("opacity", "1");
+  const [corner, center] = await canvas.evaluate((el: HTMLCanvasElement) => {
+    const ctx = el.getContext("2d")!;
+    return [
+      ctx.getImageData(0, 0, 1, 1).data[3],
+      ctx.getImageData(el.width / 2, el.height / 2, 1, 1).data[3],
+    ];
+  });
+  expect(corner).toBe(0);
+  // Filtered transparent PNG pixels can land just below full opacity.
+  expect(center).toBeGreaterThan(245);
+  await expect(portrait).toHaveAttribute("data-view", "photo");
+  await page.mouse.move(10, 10);
+  await expect.poll(async () => (await transform(portrait.locator(".portrait-frame"))).x).toBe(0);
 });
 
-test("ambient halo pauses offscreen and responds to tab visibility changes", async ({ page }) => {
+test("touch and keyboard switch the whole portrait without a separate control", async ({ browser }) => {
+  const page = await browser.newPage({ hasTouch: true, viewport: { width: 390, height: 844 } });
+  await page.goto("http://localhost:3000/");
+  const portrait = page.getByRole("button", { name: "Ink Wash portrait of Heang" });
+  await expect(portrait).toHaveAttribute("data-view", "photo");
+  await portrait.tap();
+  await expect(portrait).toHaveAttribute("aria-pressed", "true");
+  await expect(portrait).toHaveAttribute("data-view", "ink");
+  await expect(portrait.locator(".portrait-ink")).toHaveCSS("opacity", "1");
+  await portrait.press("Enter");
+  await expect(portrait).toHaveAttribute("data-view", "photo");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await portrait.press("Space");
+  await expect(portrait).toHaveAttribute("data-view", "ink");
+  await expect(portrait.locator("canvas")).toHaveCSS("opacity", "0");
+  await page.close();
+});
+
+test("ink lighting follows local time and reduced motion leaves a still scene", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.setFixedTime(new Date("2026-10-01T12:00:00"));
+  await page.goto("/");
+  const portrait = page.locator(".hero-portrait");
+  await expect(portrait).toBeEnabled();
+  const elevation = () => portrait.evaluate((el) => el.style.getPropertyValue("--sun-y"));
+  const noon = await elevation();
+  await expect(portrait.locator(".ink-sun")).toHaveCSS("animation-name", "none");
+  await expect(portrait.locator(".valley-mist").first()).toHaveCSS("animation-name", "none");
+  const path = portrait.locator(".portrait-birds path").first();
+  const still = await path.getAttribute("transform");
+  await portrait.hover();
+  expect(await path.getAttribute("transform")).toBe(still);
+  await page.clock.setFixedTime(new Date("2026-10-01T20:00:00"));
+  await page.reload();
+  await expect(portrait).toBeEnabled();
+  expect(parseFloat(await elevation())).toBeGreaterThan(parseFloat(noon));
+});
+
+test("the flock pauses offscreen and responds to tab visibility changes", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
   const visual = page.locator(".hero-portrait");
-  const halo = page.locator(".portrait-halo");
+  const wings = page.locator(".portrait-birds path").first();
   await expect(visual).toHaveAttribute("data-playing", "true");
-  expect(await halo.evaluate((node) => getComputedStyle(node).animationDuration)).toBe("8s");
+  const position = () => wings.getAttribute("transform");
+  const start = await position();
+  const pose = await wings.getAttribute("d");
+  await expect.poll(position).not.toBe(start);
+  await expect.poll(() => wings.getAttribute("d")).not.toBe(pose);
+  const mist = page.locator(".high-mist");
+  await expect(mist).toHaveCSS("animation-play-state", "running");
   // Headless tabs can remain visible. Exercise the browser visibility event
   // with a controlled hidden state, restoring the native property afterward.
   await page.evaluate(() => {
@@ -225,7 +258,10 @@ test("ambient halo pauses offscreen and responds to tab visibility changes", asy
     document.dispatchEvent(new Event("visibilitychange"));
   });
   await expect(visual).toHaveAttribute("data-playing", "false");
-  expect(await halo.evaluate((node) => getComputedStyle(node).animationPlayState)).toBe("paused");
+  await expect(mist).toHaveCSS("animation-play-state", "paused");
+  const hidden = await position();
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  expect(await position()).toBe(hidden);
   await page.evaluate(() => {
     Reflect.deleteProperty(document, "hidden");
     document.dispatchEvent(new Event("visibilitychange"));
@@ -233,10 +269,11 @@ test("ambient halo pauses offscreen and responds to tab visibility changes", asy
   await expect(visual).toHaveAttribute("data-playing", "true");
   await page.locator("#contact").scrollIntoViewIfNeeded();
   await expect(visual).toHaveAttribute("data-playing", "false");
-  expect(await halo.evaluate((node) => getComputedStyle(node).animationPlayState)).toBe("paused");
+  await expect(mist).toHaveCSS("animation-play-state", "paused");
   await page.locator("#home").scrollIntoViewIfNeeded();
   await expect(visual).toHaveAttribute("data-playing", "true");
-  expect(await halo.evaluate((node) => getComputedStyle(node).animationPlayState)).toBe("running");
+  await expect(mist).toHaveCSS("animation-play-state", "running");
+  await expect.poll(position).not.toBe(hidden);
   await page.screenshot({ path: "artifacts/hero-interaction.png", animations: "disabled" });
 });
 

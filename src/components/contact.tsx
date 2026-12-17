@@ -8,12 +8,13 @@ import {
 import { portfolio } from "@/data/portfolio";
 import { hasContactEmail } from "@/lib/contact";
 import { ContactForm } from "./contact-form";
+import { CopyEmail } from "./copy-email";
 import { SectionHeading } from "./section-heading";
 import { Reveal } from "./reveal";
 
 export function Contact() {
   const { contact } = portfolio;
-  const emailConfigured = hasContactEmail(contact.email);
+  const { email } = contact;
   const links = contact.socialLinks.filter((link) => link.url);
   return (
     <section
@@ -30,20 +31,23 @@ export function Contact() {
                 <span className="mail-sheet" />
               </div>
               <div className="contact-methods">
-                {emailConfigured && (
-                  <a
-                    className="contact-method"
-                    href={`mailto:${contact.email}`}
-                  >
-                    <span className="contact-icon">
-                      <Mail size={20} aria-hidden="true" />
-                    </span>
-                    <span>
-                      <small>Email</small>
-                      {contact.email}
-                    </span>
-                    <ArrowUpRight size={17} aria-hidden="true" />
-                  </a>
+                {hasContactEmail(email) && (
+                  <div className="email-row">
+                    <a
+                      className="contact-method"
+                      href={`mailto:${email}`}
+                    >
+                      <span className="contact-icon">
+                        <Mail size={20} aria-hidden="true" />
+                      </span>
+                      <span>
+                        <small>Email</small>
+                        {email}
+                      </span>
+                      <ArrowUpRight size={17} aria-hidden="true" />
+                    </a>
+                    <CopyEmail email={email} />
+                  </div>
                 )}
                 <div className="social-links">
                   {links.map((social) => {

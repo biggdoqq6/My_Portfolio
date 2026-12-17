@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440">
+  <defs>
+    <linearGradient id="gold" x1="0" x2="1">
+      <stop stop-color="#b37838" stop-opacity="0"/>
+      <stop offset=".52" stop-color="#b37838"/>
+      <stop offset="1" stop-color="#ce9447"/>
+    </linearGradient>
+    <g id="current" fill="none" stroke="url(#gold)" stroke-width="1">
+      <path d="M0 342C191 225 342 428 568 190S851 220 960 69"/>
+      <path d="M0 353C191 232 342 432 568 199S851 229 960 78"/>
+      <path d="M0 364C191 239 342 436 568 208S851 238 960 87"/>
+      <path d="M0 375C191 246 342 440 568 217S851 247 960 96"/>
+    </g>
+  </defs>
+  <use href="#current" opacity=".2"/>
+  <use href="#current" opacity=".4" transform="translate(6 -36)"/>
+  <use href="#current" opacity=".55" transform="translate(12 -72)"/>
+  <use href="#current" opacity=".45" transform="translate(18 -108)"/>
+  <use href="#current" opacity=".23" transform="translate(24 -144)"/>
+</svg>

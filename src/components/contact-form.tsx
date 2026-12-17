@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Mail, Send } from "lucide-react";
+import { MailOpen, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { createContactDraft, hasContactEmail } from "@/lib/contact";
 
@@ -44,10 +44,9 @@ export function ContactForm({
     >
       <div className="form-heading">
         <span className="mono small-label">
-          <Mail size={14} aria-hidden="true" />
-          LEAVE A MESSAGE
+          <MailOpen size={17} aria-hidden="true" />
+          DRAFT A MESSAGE
         </span>
-        <ArrowUpRight size={18} aria-hidden="true" />
       </div>
       <div className="form-row">
         <div className="form-field">
@@ -56,7 +55,7 @@ export function ContactForm({
             id="contact-name"
             name="name"
             autoComplete="name"
-            placeholder="Your name"
+            placeholder="Your full name"
             required
             maxLength={100}
           />

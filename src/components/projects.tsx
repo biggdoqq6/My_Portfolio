@@ -5,6 +5,9 @@ import {
   Braces,
   Database,
   GitFork,
+  Gamepad2,
+  BookOpen,
+  ShoppingBag,
   LockKeyhole,
   Network,
   Scissors,
@@ -23,6 +26,22 @@ const softwareIcons: Record<SoftwareProject["id"], LucideIcon> = {
   "video-cutting": Scissors,
   "developer-tools": Wrench,
 };
+
+const projectIcons: Record<string, LucideIcon> = {
+  "khmer-code-academy": BookOpen,
+  "heang-store": ShoppingBag,
+  "biggdoqq-topup": Gamepad2,
+};
+
+function ProjectNumber({ index, project }: { index: number; project: Project }) {
+  const Icon = projectIcons[project.id] ?? Braces;
+  return (
+    <span className="project-index mono" aria-hidden="true">
+      <Icon size={19} />
+      {String(index + 1).padStart(2, "0")} / {String(portfolio.projects.items.length).padStart(2, "0")}
+    </span>
+  );
+}
 
 function ProjectVisual({ visual }: { visual: Project["visual"] }) {
   return (
@@ -150,9 +169,7 @@ export function Projects() {
               <InteractiveCard className="project-card">
                 <ProjectPreview project={project} />
                 <div className="project-body">
-                  <span className="project-index mono" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")} / {String(projects.items.length).padStart(2, "0")}
-                  </span>
+                  <ProjectNumber project={project} index={index} />
                   {project.isPlaceholder && (
                     <div className="project-meta mono">{projects.placeholderLabel}</div>
                   )}

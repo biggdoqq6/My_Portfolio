@@ -1,14 +1,30 @@
 .hero {
   position: relative;
   overflow: clip;
-  background: radial-gradient(ellipse at 76% 45%, #f1eae0 0, transparent 52%);
+  isolation: isolate;
+  background: radial-gradient(ellipse at 81% 35%, #f5c48361, transparent 49%),
+    linear-gradient(115deg, #f8edda 0%, #fff9ed 32%, #f7eedf 77%, #f6e8d3);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: -5%;
+  left: -8vw;
+  width: 116vw;
+  height: 42%;
+  background: url("/images/distant-peaks.webp") center top / 100% 100%;
+  opacity: .62;
+  mask-image: linear-gradient(90deg, #000 4%, #0002 18%, transparent 44%, #0008 72%, black);
+  pointer-events: none;
 }
 .hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr);
   align-items: center;
-  column-gap: clamp(32px, 4vw, 64px);
-  padding-block: clamp(50px, 5vw, 82px) 24px;
+  column-gap: clamp(10px, 2.2vw, 39px);
+  padding-block: 28px 38px;
+  min-height: calc(100svh - 135px);
 }
 .hero-content {
   position: relative;
@@ -20,6 +36,7 @@
   gap: .28em;
   font-size: clamp(18px, 1.45vw, 22px);
   font-weight: 480;
+  line-height: 1.25;
   letter-spacing: -.026em;
 }
 .hero-greeting .sunburst {
@@ -30,7 +47,7 @@
 }
 .hero-greeting strong { font-weight: 650; }
 .hero h1 {
-  font-size: min(6vw, 86px);
+  font-size: min(5.86vw, 84px);
   font-weight: 635;
   letter-spacing: -.048em;
   line-height: 1.06;
@@ -43,8 +60,8 @@
   color: var(--accent);
 }
 .hero h1 em {
-  font-size: 1.02em;
-  line-height: 0.9;
+  font-size: 1.04em;
+  line-height: .94;
 }
 .hero-role {
   font-size: clamp(16px, 1.3vw, 19px);
@@ -68,10 +85,15 @@
 .hero-actions .button {
   font-size: 15px;
   min-height: 54px;
+  padding-block: 0;
+}
+.hero-actions .button-secondary:not(:hover) {
+  border-color: #a38c708a;
+  background-color: #fffaf351;
 }
 .hero-bottom {
   position: relative;
-  padding-block: 16px 32px;
+  padding-bottom: 19px;
 }
 .scroll-cue {
   display: inline-flex;
@@ -124,20 +146,23 @@
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     text-align: center;
-    gap: 48px;
+    gap: 25px;
+    padding-block: 24px 0;
+    min-height: auto;
   }
   .hero-content { max-width: 640px; }
   .hero-greeting, .hero-actions { justify-content: center; }
   .hero-greeting .sunburst { width: 21px; height: 21px; margin-right: 5px; }
   .hero h1 { font-size: min(10.5vw, 72px); }
   .hero-description { margin-inline: auto; }
-  .hero-bottom { text-align: center; }
+  .hero-bottom { text-align: center; padding-top: 22px; }
+  .hero::before { display: none; }
 }
 @media (max-width: 699px) {
-  .hero-layout { padding-block: 36px 0; gap: 37px; }
+  .hero-layout { padding-top: 16px; gap: 18px; }
   .hero-greeting { font-size: 18px; }
   .hero h1 {
-    font-size: min(12.1vw, 66px);
+    font-size: min(11.45vw, 66px);
     margin-block: 13px 20px;
   }
   .hero-role { font-size: 16px; }

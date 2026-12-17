@@ -164,6 +164,16 @@ test("contact form validates fields and uses the configured recipient", async ({
   if (hasContactEmail(recipient)) {
     await expect(emailLink).toHaveAttribute("href", `mailto:${recipient}`);
     await expect(emailLink).toContainText(recipient);
+    // Keep the test isolated from the user's clipboard.
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        value: { writeText: async (value: string) => { Reflect.set(window, "copiedEmail", value); } },
+      });
+    });
+    const copy = page.getByRole("button", { name: "Copy email address" });
+    await copy.click();
+    await expect(copy).toHaveText("Copied");
+    expect(await page.evaluate(() => Reflect.get(window, "copiedEmail"))).toBe(recipient);
     await expect(submit).toBeEnabled();
     await expect(form).toContainText("opens your email app");
     // Exercise the submit handler without opening an external email client.
@@ -189,7 +199,7 @@ test("reduced motion disables background loops, parallax and smooth scrolling", 
   );
   expect(
     await page
-      .locator(".portrait-halo")
+      .locator(".portrait-birds path").first()
       .evaluate((element) => getComputedStyle(element).animationName),
   ).toBe("none");
   expect(
@@ -198,6 +208,7 @@ test("reduced motion disables background loops, parallax and smooth scrolling", 
       .evaluate((element) => getComputedStyle(element).scrollBehavior),
   ).toBe("auto");
   await page.locator(".hero-portrait").hover({ position: { x: 120, y: 120 } });
+  await expect(page.locator(".hero-portrait")).toHaveAttribute("data-view", "photo");
   expect(
     await page
       .locator(".portrait-frame")
@@ -212,6 +223,8 @@ test("the content remains readable without JavaScript", async ({ browser }) => {
   });
   const page = await context.newPage();
   await page.goto("http://localhost:3000");
+  await expect(page.locator(".portrait-photo")).toHaveCSS("opacity", "1");
+  await expect(page.locator(".portrait-ink")).toHaveCSS("opacity", "0");
   expect(
     await page.locator(".hero-content > div").evaluateAll((blocks) =>
       blocks.every((node) => getComputedStyle(node).opacity === "1"),

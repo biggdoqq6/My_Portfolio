@@ -2,8 +2,8 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .hero { view-timeline: --hero block; }
-    .hero-portrait .portrait-orbit {
-      animation: orbit-exit linear both;
+    .ink-sky .ridge {
+      animation: landscape-exit linear both;
       animation-timeline: --hero;
       animation-range: exit 0% exit 85%;
     }
@@ -53,9 +53,9 @@
     }
   }
 }
-@keyframes orbit-exit {
-  from { translate: 0; rotate: 0deg; }
-  to { translate: 0 9%; rotate: -12deg; }
+@keyframes landscape-exit {
+  from { translate: 0; }
+  to { translate: 0 var(--drift); }
 }
 @keyframes sun-turn {
   to { rotate: 135deg; }

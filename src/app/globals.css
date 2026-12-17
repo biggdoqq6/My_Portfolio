@@ -11,15 +11,18 @@
 
 :root {
   color-scheme: light;
-  --background: #faf9f6;
+  --background: #fbf6eb;
+  --night: #162c2e;
+  --amber: #ffac68;
+  --moonlight: #c5d1c9;
   --surface: #fff;
-  --surface-muted: #f0eee9;
-  --foreground: #211f1c;
-  --muted: #5c5954;
-  --border: #dfdcd5;
+  --surface-muted: #f2e7d6;
+  --foreground: #211e1a;
+  --muted: #5b534b;
+  --border: #dbcebb;
   --border-strong: #c5c0b7;
-  --accent: #ad3c0a;
-  --signal: #eb5a17;
+  --accent: #ac370e;
+  --signal: #ee541d;
   --accent-soft: #ffeadb;
   --accent-border: #f0c5ac;
   --shadow-tint: #38281a12;

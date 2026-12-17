@@ -115,10 +115,10 @@ export const portfolio: PortfolioContent = {
     name: "Heang",
     role: "Computer Software Engineering Student & Developer",
     introduction:
-      "I study at BELTEI University of Phnom Penh and build websites, AI tools, and software that automates everyday tasks.",
+      "I study at BELTEI University of Phnom Penh. I build websites, AI tools, and software that speeds up video editing.",
     bio: [
-      "I’m Heang, a Computer Software Engineering student at BELTEI University of Phnom Penh. I enjoy working on both the interface people see and the software behind it.",
-      "My projects let me explore different problems. How can a beginner try code in the browser? Which steps in video editing can I automate?",
+      "I’m Heang. I like working on both sides of an app, from the first screen someone sees to the code that makes it work.",
+      "Two questions have shaped my projects. How can a beginner try code in Khmer without installing anything? How much of a repetitive video edit can I automate?",
     ],
   },
   hero: {
@@ -129,25 +129,25 @@ export const portfolio: PortfolioContent = {
   },
   about: {
     eyebrow: "ABOUT",
-    title: "Driven by curiosity.\nShaped by learning.",
+    title: "I learn by building.",
     description:
       "I learn by building things people can use, from Khmer programming lessons to tools for editing video.",
     quote: "Learn with curiosity.\nBuild with purpose.",
     details: [
       {
-        title: "My education",
-        text: "Computer Software Engineering student at BELTEI University of Phnom Penh.",
+        title: "What I study",
+        text: "Computer Software Engineering at BELTEI University of Phnom Penh.",
       },
       {
-        title: "My developer journey",
-        text: "Learning through personal software projects, web applications, video tools, and experiments with new technologies.",
+        title: "What I build",
+        text: "Learning platforms, digital storefronts, and tools for cutting and dubbing video.",
       },
       {
         title: "What I’m working toward",
-        text: "Becoming a strong software engineer who can design, build, and deploy useful real-world applications.",
+        text: "I want to take an idea from a first sketch to a working app that people use every day.",
       },
     ],
-    note: "Currently exploring React + TypeScript, FastAPI, Flutter, AI-powered applications, automation, and SaaS products.",
+    note: "Currently exploring React, TypeScript, FastAPI, Flutter, and AI automation.",
     interests: {
       title: "TECHNICAL INTERESTS",
       items: [
@@ -165,12 +165,12 @@ export const portfolio: PortfolioContent = {
     eyebrow: "SKILLS & TECHNOLOGIES",
     title: "A growing toolkit.",
     description:
-      "I use these languages and tools to build web apps, experiment with AI, and automate video and audio processing.",
+      "I use React and TypeScript for the web, Python for automation, and FFmpeg for audio and video.",
     categories: [
       {
         id: "languages",
         title: "Programming Languages",
-        description: "I can code in any programming language.",
+        description: "I can work in any programming language. Here are a few I use.",
         items: ["C", "C++", "Python", "JavaScript", "TypeScript", "Dart"],
         placeholder: "[Add your languages]",
       },
@@ -222,7 +222,7 @@ export const portfolio: PortfolioContent = {
     eyebrow: "PROJECTS",
     title: "Selected work.",
     description:
-      "Explore a Khmer coding platform, a digital storefront, and a game top-up site. Each project has a live demo.",
+      "Three live websites for learning to code in Khmer, shopping for digital products, and topping up games.",
     placeholderLabel: "PROJECT PLACEHOLDER",
     missingLinks: "Project links coming soon",
     items: [
@@ -230,7 +230,7 @@ export const portfolio: PortfolioContent = {
         id: "khmer-code-academy",
         title: "Khmer Code Academy",
         description:
-          "A Khmer-language programming learning platform with structured courses, code examples, quizzes, and an in-browser playground.",
+          "Learn programming in Khmer, try examples in the browser, and check your understanding with quizzes.",
         technologies: [],
         thumbnail: {
           src: "/projects/khmer-code-academy.png",
@@ -245,7 +245,7 @@ export const portfolio: PortfolioContent = {
         id: "heang-store",
         title: "HeangStore",
         description:
-          "A digital product storefront with a browsable catalog, stock information, shopping cart, and order and wallet interfaces.",
+          "Browse digital products, check availability, and manage a cart, orders, and a wallet in one storefront.",
         technologies: [],
         thumbnail: {
           src: "/projects/heang-store.png",
@@ -260,7 +260,7 @@ export const portfolio: PortfolioContent = {
         id: "biggdoqq-topup",
         title: "Biggdoqq Topup",
         description:
-          "A game top-up website with a game catalog, promotional banners, order-history access, and Telegram support.",
+          "Find a game, explore top-up offers, and review past orders. Players can also reach support through Telegram.",
         technologies: [],
         thumbnail: {
           src: "/projects/biggdoqq-topup.png",
@@ -274,27 +274,27 @@ export const portfolio: PortfolioContent = {
     ],
     softwareWork: {
       title: "Beyond the browser.",
-      description: "Personal software projects I’ve worked on while exploring AI, media processing, and developer workflows.",
+      description: "I also build small tools to speed up the work behind each video or software project.",
       items: [
         {
           id: "video-dubbing",
           title: "AI Video Dubbing Tools",
-          description: "Personal tools for experimenting with AI-assisted video dubbing and video/audio processing.",
+          description: "Experiments with AI-assisted dubbing and audio processing for video.",
         },
         {
           id: "video-processing",
-          title: "Video Downloading & Processing",
-          description: "Tools for downloading videos and working with video-processing workflows.",
+          title: "Video Processing",
+          description: "Tools for downloading and preparing footage for editing.",
         },
         {
           id: "video-cutting",
           title: "Automatic Video Cutting",
-          description: "Tools that automate video cutting and repetitive editing tasks.",
+          description: "Automated cuts for repetitive editing tasks.",
         },
         {
           id: "developer-tools",
           title: "Developer Tools & Automation",
-          description: "Personal developer tools and experiments to simplify recurring development workflows.",
+          description: "Utilities that automate the steps I repeat while coding.",
         },
       ],
     },
@@ -303,26 +303,26 @@ export const portfolio: PortfolioContent = {
     eyebrow: "EDUCATION",
     title: "How I’m learning.",
     description:
-      "My university studies and hands-on experience from independent software projects.",
+      "At university I study software engineering. My independent projects give me a place to apply what I learn.",
     entries: [
       {
         id: "education",
         kind: "education",
-        title: "Computer Software Engineering Student",
+        title: "Computer Software Engineering",
         organization: "BELTEI University of Phnom Penh",
         period: "IN PROGRESS",
         description:
-          "Studying Computer Software Engineering while developing my programming and software engineering skills through personal projects.",
+          "I put programming concepts into practice by building web applications and software tools alongside my studies.",
         isPlaceholder: false,
       },
       {
         id: "experience",
         kind: "experience",
         title: "Independent Software Projects",
-        organization: "Personal projects & self-directed learning",
-        period: "ONGOING LEARNING",
+        organization: "Self-directed learning",
+        period: "ONGOING",
         description:
-          "Hands-on work with AI video dubbing, video downloading and processing, automatic video cutting, web applications, developer tools, and digital-commerce projects.",
+          "I’ve built online stores and a Khmer coding platform, and experimented with AI dubbing and automatic video cutting.",
         isPlaceholder: false,
       },
     ],
@@ -331,14 +331,14 @@ export const portfolio: PortfolioContent = {
     eyebrow: "CONTACT",
     title: "Let’s talk.",
     description:
-      "Have an idea, a question, or a learning opportunity? I’m interested in conversations about software, AI, automation, and useful digital products.",
+      "Have a project in mind or a question about my work? I’d love to hear from you.",
     email: process.env.CONTACT_EMAIL?.trim() || null,
     socialLinks: [
       { kind: "github", label: "GitHub", url: null },
       { kind: "linkedin", label: "LinkedIn", url: null },
     ],
     unavailable: "Contact details coming soon",
-    formNote: "This form opens your email app with a prepared message.",
+    formNote: "This form opens your email app. Review the draft there before sending.",
   },
   footer: {
     note: "Always learning. Always looking ahead.",

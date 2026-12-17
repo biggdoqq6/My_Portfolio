@@ -1,7 +1,5 @@
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
-import Image from "next/image";
-import portrait from "../../public/images/heang-cutout.png";
 import { HeroPortrait } from "./hero-portrait";
 import { Sunburst } from "./sunburst";
 import { Reveal } from "./reveal";
@@ -48,17 +46,7 @@ export function Hero() {
             </div>
           </Reveal>
         </div>
-        <HeroPortrait>
-          <Image
-            src={portrait}
-            alt={`Portrait of ${profile.name}`}
-            className="portrait-photo"
-            fill
-            preload
-            placeholder="empty"
-            sizes="(max-width: 699px) calc(100vw - 40px), (max-width: 899px) 520px, (max-width: 1099px) 440px, 620px"
-          />
-        </HeroPortrait>
+        <HeroPortrait name={profile.name} />
       </div>
       <div className="container hero-bottom">
         <a href="#about" className="scroll-cue">

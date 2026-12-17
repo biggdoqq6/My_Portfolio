@@ -25,15 +25,17 @@ Open [localhost:3000](http://localhost:3000). For a production preview, stop the
 
 ## How it works
 
-The site uses Next.js 16 App Router, React, TypeScript, Tailwind CSS, Motion, and Lucide React. The hero pairs a transparent portrait with a WebGL 2 orbit. The language strip, scroll reveals, and pointer interactions respect reduced-motion preferences.
+The site uses Next.js 16 App Router, React, TypeScript, Tailwind CSS, Motion, and Lucide React. The Ink Wash hero opens with an illustration that dissolves into a photo. Move the pointer over the photo to paint the illustration back in, or tap the portrait or press Enter to switch views. The portrait, language strip, scroll reveals, and pointer interactions respect reduced-motion preferences.
+
+The landscape uses three mountain layers, drifting mist, and an SVG flock. The sun changes height and color using the visitor’s local clock, without requesting their location. The sky pauses when the portrait leaves the viewport or the tab is hidden.
 
 | Location | Contents |
 | --- | --- |
 | [src/app](src/app) | Page, layout, metadata, and self-hosted Geist fonts |
-| [src/components](src/components) | Navigation, sections, contact form, and WebGL effects |
+| [src/components](src/components) | Navigation, sections, contact form, and interactive portrait |
 | [src/data/portfolio.ts](src/data/portfolio.ts) | Profile, skills, projects, education, and contact settings |
 | [src/styles](src/styles) | Responsive layout, typography, and visual effects |
-| [public](public) | Portrait cutout, language icons, and project screenshots |
+| [public](public) | Portraits, Ink Wash landscape layers, language icons, and project screenshots |
 | [tests](tests) | Contact unit tests and Playwright browser tests |
 
 ### Update content

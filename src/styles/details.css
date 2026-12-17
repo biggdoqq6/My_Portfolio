@@ -1,10 +1,58 @@
 .detail-icon, .timeline-icon, .skill-icon, .software-project-icon {
   display: grid;
   place-items: center;
-  background: var(--surface);
+  background: #fff7eb;
   color: var(--accent);
-  border: 1px solid var(--border);
+  border: 1px solid #e8bd92;
   border-radius: 50%;
+}
+
+#skills, .contact-copy {
+  color: var(--background);
+  --muted: var(--moonlight);
+  --accent: var(--amber);
+  --signal: #ff975c;
+}
+#skills {
+  background: radial-gradient(ellipse at 15% 44%, #294747, transparent 55%), var(--night);
+  border-color: transparent;
+  --border: #f8e9cf35;
+  --border-strong: #efc79e99;
+}
+#skills .skill-icon, .contact-icon {
+  background: #ffb27f10;
+  color: var(--amber);
+  border-color: #ffb27f69;
+}
+#skills .skill-card:hover .skill-icon {
+  background: var(--amber);
+  color: var(--night);
+}
+.skills-landscape {
+  position: relative;
+  width: 116%;
+  margin-left: -16%;
+  height: clamp(170px, 31vh, 330px);
+  background: radial-gradient(circle at 41% 38%, #ffc38a 0 6%, #f49259 12%, transparent 12.3%),
+    radial-gradient(ellipse closest-side at 41% 45%, #f5944842, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 16% 78%, transparent);
+}
+.skills-landscape::before, .skills-landscape::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  background: url("/images/distant-peaks.webp") center / 115% 100% no-repeat;
+  filter: brightness(2.4) sepia(.25);
+  opacity: .88;
+}
+.skills-landscape::after {
+  background-image: url("/images/pine-ridges.webp");
+  background-size: 135% 105%;
+  filter: brightness(.38);
+  mask-image: linear-gradient(black 61%, transparent);
+}
+@media (max-width: 899px), (max-height: 630px) {
+  .skills-landscape { display: none; }
 }
 .skills-layout {
   display: grid;
